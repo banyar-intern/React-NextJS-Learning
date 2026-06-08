@@ -59,8 +59,8 @@ const popularPosts = posts.filter(post => post.likes > 10);
 console.log(post);
 console.log(popularPosts);
 
-const num = [1, 2, 3];
+const nums = [1, 2, 3];
 
-const newNumbers = [...num, 4, 5];
+const newNumbers = [...nums, 4, 5];
 
 console.log(newNumbers);
