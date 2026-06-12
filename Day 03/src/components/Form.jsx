@@ -1,5 +1,7 @@
-import { useRef } from "react";
+import { useContext, useRef } from "react";
+import { useApp } from "../ThemedApp";
 function Form({ add }) {
+  const { mode } = useApp()
   const contentRef = useRef();
   const nameRef = useRef();
   return (
@@ -18,7 +20,7 @@ function Form({ add }) {
         padding: 10,
         borderRadius: 8,
         marginBottom: 20,
-        background: "#def",
+        background: mode === "dark" ? "#555" : "#def",
       }}
     >
       <input

@@ -2,7 +2,7 @@ import "./App.css";
 import List from "./components/List";
 import Item from "./components/Item";
 import Greeting from "./components/Greeting";
-import { useState } from "react";
+import { useContext, useState } from "react";
 import Form from "./components/form";
 import { email, z } from "zod";
 import SearchForm from "./components/SearchForm";
@@ -11,8 +11,10 @@ import { submitForm } from "./assets/js/actions";
 import ThreadForm from "./components/ThreadForm";
 import LoginForm from "./components/LoginForm";
 import SignupForm from "./components/SignupForm";
+import { useApp } from "./ThemedApp";
 
 function App() {
+  const { mode } = useApp();
   const userSchema = z.object({
     firstName: z.string().min(3, "User name too short").nullable(),
     email: z.string().email(),
@@ -89,7 +91,14 @@ function App() {
   }
 
   return (
-    <>
+    <div
+      style={{
+        minHeight: 1500,
+        background: mode === "dark" ? "black" : "white",
+        color: mode === "dark" ? "white" : "black",
+        paddingTop: 20,
+      }}
+    >
       <div style={{ maxWidth: 600, margin: "20px auto" }}>
         <h1
           style={{
@@ -99,19 +108,37 @@ function App() {
           }}
         >
           Foodie
-          <button
-            onClick={() => setShowForm(!showForm)}
-            style={{
-              width: 32,
-              height: 32,
-              borderRadius: 50,
-              border: "0 none",
-              background: showForm ? "#dc3545" : "#0d6efd",
-              color: "#ffffff",
-            }}
-          >
-            {showForm ? "x" : "+"}
-          </button>
+          <div>
+            <button
+              onClick={() => setShowForm(!showForm)}
+              style={{
+                width: 32,
+                height: 32,
+                borderRadius: 50,
+                border: "0 none",
+                background: showForm ? "#dc3545" : "#0d6efd",
+                color: "#ffffff",
+              }}
+            >
+              {showForm ? "x" : "+"}
+            </button>
+            <button
+              onClick={() => {
+                setMode(mode === "dark" ? "light" : "dark");
+              }}
+              style={{
+                marginLeft: 8,
+                padding: "0 20px",
+                height: 32,
+                borderRadius: 32,
+                border: "0 none",
+                background: mode === "dark" ? "#333" : "#ddd",
+                color: mode === "dark" ? "white" : "black",
+              }}
+            >
+              {mode === "dark" ? "Light" : "Dark"}
+            </button>
+          </div>
         </h1>
         {showForm && <Form add={add} />}
         <List>
@@ -152,8 +179,11 @@ function App() {
         <FormLoading action={submitForm} />
         <ThreadForm messages={messages} sendMessage={sendMessage} />
       </div>
-      
-    </>
+      <div>
+        <LoginForm />
+        <SignupForm />
+      </div>
+    </div>
   );
 }
 

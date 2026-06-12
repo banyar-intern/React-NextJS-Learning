@@ -11,13 +11,15 @@ import BookTickets from "./pages/concerts/BookTickets";
 import DashboardHome from "./pages/dashboard/DashboardHome";
 import User from "./pages/dashboard/User";
 import Booking from "./pages/dashboard/booking";
+import App from "./App";
 import DashboardLayout from "./layouts/DashboardLayout";
 import Favorites from "./pages/dashboard/Favorites";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <BrowserRouter>
+    <BrowserRouter>    
       <Routes>
+        <Route path="home" element={<App />}/>
         <Route path="concerts" element={<MainLayout />}>
           <Route index element={<ConcertsHome />} />
           <Route path=":id" element={<ConcertsDetails />} />
